@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Telefonun çaldığını anlamak için -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Arayan numarayı görmek için (Android 9 ve sonrası) -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- Numara yerine rehberdeki ismi göstermek için (isteğe bağlı) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- İnternet izni YOK: veriler telefondan hiçbir yere gitmez. -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".CallReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
